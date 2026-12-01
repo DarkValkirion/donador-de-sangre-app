@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="24dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Correo electrónico (solo letras, números, @ y .)">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etEmail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textEmailAddress" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:hint="Contraseña">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etPassword"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textPassword" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <LinearLayout
+            android:id="@+id/layoutPasswordRules"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Requisitos de contraseña:"
+                android:textStyle="bold" />
+            <TextView android:id="@+id/tvRuleLength" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="• Mínimo 8 caracteres" />
+            <TextView android:id="@+id/tvRuleLower" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="• Al menos una letra minúscula" />
+            <TextView android:id="@+id/tvRuleUpper" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="• Al menos una letra mayúscula" />
+            <TextView android:id="@+id/tvRuleNumber" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="• Al menos un número" />
+            <TextView android:id="@+id/tvRuleSpecial" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="• Al menos un carácter especial seguro (!@#$%^&amp;*)" />
+        </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/progressBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginTop="12dp"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnRegister"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Registrarse" />
+    </LinearLayout>
+</ScrollView>

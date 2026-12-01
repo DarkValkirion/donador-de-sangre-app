@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.DonantesDeSangre" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#EF9A9A</item>
+        <item name="colorOnPrimary">#690005</item>
+        <item name="colorPrimaryContainer">#93000A</item>
+        <item name="colorOnPrimaryContainer">#FFDAD6</item>
+    </style>
+</resources>

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/loginFragment">
+
+    <action
+        android:id="@+id/action_global_logout"
+        app:destination="@id/loginFragment"
+        app:popUpTo="@id/nav_graph"
+        app:popUpToInclusive="true" />
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.ipn.upiicsa.donatesdesangre.ui.auth.LoginFragment"
+        android:label="Iniciar Sesión">
+        <action android:id="@+id/action_login_to_register" app:destination="@id/registerFragment" />
+        <action android:id="@+id/action_login_to_completeProfile" app:destination="@id/completeProfileFragment" />
+        <action
+            android:id="@+id/action_login_to_home"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.ipn.upiicsa.donatesdesangre.ui.auth.RegisterFragment"
+        android:label="Registro">
+        <action android:id="@+id/action_register_to_completeProfile" app:destination="@id/completeProfileFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/completeProfileFragment"
+        android:name="com.ipn.upiicsa.donatesdesangre.ui.auth.CompleteProfileFragment"
+        android:label="Completar Perfil">
+        <action
+            android:id="@+id/action_completeProfile_to_home"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.ipn.upiicsa.donatesdesangre.ui.home.HomeFragment"
+        android:label="Donantes de Sangre">
+        <action android:id="@+id/action_home_to_permissionWarning" app:destination="@id/permissionWarningFragment" />
+        <action android:id="@+id/action_home_to_createRequest" app:destination="@id/createRequestFragment" />
+        <action android:id="@+id/action_home_to_donateList" app:destination="@id/donateListFragment" />
+        <action android:id="@+id/action_home_to_history" app:destination="@id/historyFragment" />
+        <action android:id="@+id/action_home_to_settings" app:destination="@id/settingsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/permissionWarningFragment"
+        android:name="com.ipn.upiicsa.donatesdesangre.ui.home.PermissionWarningFragment"
+        android:label="Aviso de Permisos" />
+
+    <fragment
+        android:id="@+id/createRequestFragment"
+        android:name="com.ipn.upiicsa.donatesdesangre.ui.request.CreateRequestFragment"
+        android:label="Solicitar Donantes" />
+
+    <fragment
+        android:id="@+id/donateListFragment"
+        android:name="com.ipn.upiicsa.donatesdesangre.ui.donate.DonateListFragment"
+        android:label="Donar Sangre">
+        <action android:id="@+id/action_donateList_to_donateDetail" app:destination="@id/donateDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/donateDetailFragment"
+        android:name="com.ipn.upiicsa.donatesdesangre.ui.donate.DonateDetailFragment"
+        android:label="Detalle de Solicitud" />
+
+    <fragment
+        android:id="@+id/historyFragment"
+        android:name="com.ipn.upiicsa.donatesdesangre.ui.history.HistoryFragment"
+        android:label="Historial">
+        <action android:id="@+id/action_history_to_requestDonors" app:destination="@id/requestDonorsFragment" />
+        <action android:id="@+id/action_history_to_donationDetail" app:destination="@id/donationDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/requestDonorsFragment"
+        android:name="com.ipn.upiicsa.donatesdesangre.ui.history.RequestDonorsFragment"
+        android:label="Donadores Postulados">
+        <action android:id="@+id/action_requestDonors_to_donorDetail" app:destination="@id/donorDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/donorDetailFragment"
+        android:name="com.ipn.upiicsa.donatesdesangre.ui.history.DonorDetailFragment"
+        android:label="Datos del Donador" />
+
+    <fragment
+        android:id="@+id/donationDetailFragment"
+        android:name="com.ipn.upiicsa.donatesdesangre.ui.history.DonationDetailFragment"
+        android:label="Detalle de Donación" />
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.ipn.upiicsa.donatesdesangre.ui.settings.SettingsFragment"
+        android:label="Configuración" />
+</navigation>

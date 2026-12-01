@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "766426090729",
+    "project_id": "donates-de-sangre",
+    "storage_bucket": "donates-de-sangre.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:766426090729:android:413558c34789476f46b478",
+        "android_client_info": {
+          "package_name": "com.ipn.upiicsa.donatesdesangre"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCEkW1xEiHMg0q6pVwEUQ958FX4KTqIXHo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
