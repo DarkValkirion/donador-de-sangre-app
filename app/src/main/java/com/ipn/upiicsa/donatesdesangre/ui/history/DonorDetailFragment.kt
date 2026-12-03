@@ -7,6 +7,7 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.ipn.upiicsa.donatesdesangre.R
 import com.ipn.upiicsa.donatesdesangre.data.local.DonacionEntity
 import com.ipn.upiicsa.donatesdesangre.databinding.FragmentDonorDetailBinding
@@ -38,16 +39,30 @@ class DonorDetailFragment : Fragment(R.layout.fragment_donor_detail) {
         }
 
         binding.btnAcceptDonation.setOnClickListener {
-            currentDonation?.let {
-                viewModel.acceptDonation(it)
-                Toast.makeText(requireContext(), "Donación aceptada y solicitud completada.", Toast.LENGTH_SHORT).show()
+            currentDonation?.let { don ->
+                MaterialAlertDialogBuilder(requireContext())
+                    .setTitle("Confirmar donación")
+                    .setMessage("¿Estás seguro de que deseas aceptar esta donación?")
+                    .setPositiveButton("Aceptar") { _, _ ->
+                        viewModel.acceptDonation(don)
+                        Toast.makeText(requireContext(), "Donación aceptada y solicitud completada.", Toast.LENGTH_SHORT).show()
+                    }
+                    .setNegativeButton("Cancelar", null)
+                    .show()
             }
         }
 
         binding.btnRejectDonation.setOnClickListener {
-            currentDonation?.let {
-                viewModel.rejectDonation(it)
-                Toast.makeText(requireContext(), "Donación rechazada.", Toast.LENGTH_SHORT).show()
+            currentDonation?.let { don ->
+                MaterialAlertDialogBuilder(requireContext())
+                    .setTitle("Confirmar rechazo")
+                    .setMessage("¿Estás seguro de que deseas rechazar esta donación?")
+                    .setPositiveButton("Rechazar") { _, _ ->
+                        viewModel.rejectDonation(don)
+                        Toast.makeText(requireContext(), "Donación rechazada.", Toast.LENGTH_SHORT).show()
+                    }
+                    .setNegativeButton("Cancelar", null)
+                    .show()
             }
         }
     }

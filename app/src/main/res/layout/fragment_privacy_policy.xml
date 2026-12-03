@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="20dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="AVISO DE PRIVACIDAD SIMPLIFICADO"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="?attr/colorOnSurface" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="DONANTES DE SANGRE\n1 de Diciembre del 2026"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="?attr/colorPrimary" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Eduardo e Ivan, con domicilio en Av. Té 950, Granjas México, Iztacalco, 08400 Ciudad de México, CDMX, son responsables del tratamiento de los datos personales recabados mediante la aplicación móvil “Donantes de Sangre”."
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Datos personales recabados:"
+            android:textStyle="bold"
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Se recopilarán datos de identificación, como nombre completo; datos de contacto, como número de teléfono; datos de ubicación geográfica obtenidos mediante GPS; y datos personales sensibles relacionados con el estado de salud, específicamente el tipo de sangre."
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Finalidades del tratamiento:"
+            android:textStyle="bold"
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Los datos personales serán utilizados para registrar y administrar cuentas, identificar donadores y solicitantes de donaciones de sangre, facilitar la búsqueda de donadores por tipo de sangre, administrar solicitudes de donación y calcular la proximidad geográfica entre usuarios.\n\nLa ubicación GPS será opcional y únicamente se utilizará cuando el usuario decida utilizar las funciones que requieran información geográfica. Las coordenadas exactas no serán visibles para otros usuarios después de la creación de una solicitud."
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Transferencias de información:"
+            android:textStyle="bold"
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="El tipo de sangre podrá ser consultado por otros usuarios registrados y autenticados, tanto donadores como solicitantes, para facilitar las búsquedas relacionadas con la donación de sangre, siempre que el titular haya otorgado el consentimiento correspondiente.\n\nLas coordenadas geográficas exactas no serán mostradas ni comunicadas a otros usuarios."
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Consentimiento para datos sensibles:"
+            android:textStyle="bold"
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Debido a que el tipo de sangre constituye un dato personal sensible, será necesario obtener el consentimiento expreso y por escrito de la persona titular antes de realizar su tratamiento."
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Derechos ARCO y revocación del consentimiento:"
+            android:textStyle="bold"
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="La persona titular podrá ejercer sus derechos de acceso, rectificación, cancelación y oposición, así como solicitar la revocación de su consentimiento, mediante el correo electrónico [CORREO ELECTRÓNICO DE CONTACTO]."
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Aviso de privacidad integral:"
+            android:textStyle="bold"
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Para conocer las condiciones completas del tratamiento de los datos personales, las transferencias, las medidas de seguridad y los mecanismos para ejercer los derechos correspondientes, consulta nuestro Aviso de Privacidad Integral en:"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/tvIntegralPolicyLink"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="24dp"
+            android:text="Ir a Aviso de Privacidad Integral (Enlace Externo)"
+            android:textColor="?attr/colorPrimary"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+</ScrollView>
