@@ -30,7 +30,15 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
             viewModel.onPasswordChanged(text?.toString() ?: "")
         }
 
+        binding.tvViewPrivacyPolicy.setOnClickListener {
+            findNavController().navigate(R.id.action_register_to_privacyPolicy)
+        }
+
         binding.btnRegister.setOnClickListener {
+            if (!binding.cbPrivacyPolicy.isChecked) {
+                Toast.makeText(requireContext(), "Debes aceptar el Aviso de Privacidad para registrarte.", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
             val cleanEmail = binding.etEmail.text.toString().trim().lowercase()
             binding.etEmail.setText(cleanEmail)
             viewModel.register(cleanEmail, binding.etPassword.text.toString())
