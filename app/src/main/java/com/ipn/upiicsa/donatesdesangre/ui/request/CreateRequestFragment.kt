@@ -17,6 +17,8 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import com.google.android.gms.location.LocationServices
+import com.google.android.gms.location.Priority
+import com.google.android.gms.tasks.CancellationTokenSource
 import com.ipn.upiicsa.donatesdesangre.R
 import com.ipn.upiicsa.donatesdesangre.databinding.FragmentCreateRequestBinding
 import com.ipn.upiicsa.donatesdesangre.util.DateUtils
@@ -28,13 +30,32 @@ class CreateRequestFragment : Fragment(R.layout.fragment_create_request) {
     private val binding get() = _binding!!
 
     private val locationPermissionLauncher = registerForActivityResult(
-        ActivityResultContracts.RequestPermission()
-    ) { granted ->
-        if (granted) captureCurrentGps()
-        else {
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) { permissions ->
+        val fineGranted = permissions[Manifest.permission.ACCESS_FINE_LOCATION] ?: false
+        val coarseGranted = permissions[Manifest.permission.ACCESS_COARSE_LOCATION] ?: false
+
+        if (fineGranted || coarseGranted) {
+            captureCurrentGps()
+        } else {
             binding.cbAttachLocation.isChecked = false
             Toast.makeText(requireContext(), "Permiso de ubicación denegado. Puedes escribir el hospital manualmente.", Toast.LENGTH_SHORT).show()
         }
+    }
+
+    private fun hasLocationPermission(): Boolean {
+        val fine = ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+        val coarse = ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
+        return fine || coarse
+    }
+
+    private fun requestLocationPermissions() {
+        locationPermissionLauncher.launch(
+            arrayOf(
+                Manifest.permission.ACCESS_FINE_LOCATION,
+                Manifest.permission.ACCESS_COARSE_LOCATION
+            )
+        )
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -64,12 +85,10 @@ class CreateRequestFragment : Fragment(R.layout.fragment_create_request) {
 
         binding.cbAttachLocation.setOnCheckedChangeListener { _, isChecked ->
             if (isChecked) {
-                if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.ACCESS_FINE_LOCATION)
-                    == PackageManager.PERMISSION_GRANTED
-                ) {
+                if (hasLocationPermission()) {
                     captureCurrentGps()
                 } else {
-                    locationPermissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION)
+                    requestLocationPermissions()
                 }
             } else {
                 viewModel.attachedLat = null
@@ -122,18 +141,49 @@ class CreateRequestFragment : Fragment(R.layout.fragment_create_request) {
 
     @SuppressLint("MissingPermission")
     private fun captureCurrentGps() {
+        binding.tvGpsCoords.text = "Obteniendo ubicación GPS..."
+        binding.tvGpsCoords.isVisible = true
+
         val fusedClient = LocationServices.getFusedLocationProviderClient(requireActivity())
-        fusedClient.lastLocation.addOnSuccessListener { location ->
-            if (location != null) {
-                viewModel.attachedLat = location.latitude
-                viewModel.attachedLng = location.longitude
-                binding.tvGpsCoords.text = "Ubicación adjunta: ${location.latitude}, ${location.longitude}"
-                binding.tvGpsCoords.isVisible = true
-            } else {
-                Toast.makeText(requireContext(), "No se pudo obtener ubicación actual.", Toast.LENGTH_SHORT).show()
-                binding.cbAttachLocation.isChecked = false
-            }
+        val priority = if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
+            Priority.PRIORITY_HIGH_ACCURACY
+        } else {
+            Priority.PRIORITY_BALANCED_POWER_ACCURACY
         }
+
+        val cancellationTokenSource = CancellationTokenSource()
+        fusedClient.getCurrentLocation(priority, cancellationTokenSource.token)
+            .addOnSuccessListener { location ->
+                if (location != null) {
+                    viewModel.attachedLat = location.latitude
+                    viewModel.attachedLng = location.longitude
+                    binding.tvGpsCoords.text = "Ubicación adjunta: ${location.latitude}, ${location.longitude}"
+                    binding.tvGpsCoords.isVisible = true
+                } else {
+                    // Fallback a lastLocation si getCurrentLocation retorna null
+                    fusedClient.lastLocation.addOnSuccessListener { lastLoc ->
+                        if (lastLoc != null) {
+                            viewModel.attachedLat = lastLoc.latitude
+                            viewModel.attachedLng = lastLoc.longitude
+                            binding.tvGpsCoords.text = "Ubicación adjunta: ${lastLoc.latitude}, ${lastLoc.longitude}"
+                            binding.tvGpsCoords.isVisible = true
+                        } else {
+                            Toast.makeText(requireContext(), "No se pudo obtener la ubicación actual. Verifica que el GPS esté activado.", Toast.LENGTH_LONG).show()
+                            binding.cbAttachLocation.isChecked = false
+                            binding.tvGpsCoords.isVisible = false
+                        }
+                    }.addOnFailureListener {
+                        Toast.makeText(requireContext(), "No se pudo obtener la ubicación actual. Verifica que el GPS esté activado.", Toast.LENGTH_LONG).show()
+                        binding.cbAttachLocation.isChecked = false
+                        binding.tvGpsCoords.isVisible = false
+                    }
+                }
+            }
+            .addOnFailureListener {
+                Toast.makeText(requireContext(), "Error al obtener ubicación. Verifica que el GPS esté activado.", Toast.LENGTH_LONG).show()
+                binding.cbAttachLocation.isChecked = false
+                binding.tvGpsCoords.isVisible = false
+            }
     }
 
     override fun onDestroyView() {
@@ -141,3 +191,4 @@ class CreateRequestFragment : Fragment(R.layout.fragment_create_request) {
         _binding = null
     }
 }
+

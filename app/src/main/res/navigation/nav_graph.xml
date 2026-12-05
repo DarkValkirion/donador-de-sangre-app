@@ -28,7 +28,13 @@
         android:name="com.ipn.upiicsa.donatesdesangre.ui.auth.RegisterFragment"
         android:label="Registro">
         <action android:id="@+id/action_register_to_completeProfile" app:destination="@id/completeProfileFragment" />
+        <action android:id="@+id/action_register_to_privacyPolicy" app:destination="@id/privacyPolicyFragment" />
     </fragment>
+
+    <fragment
+        android:id="@+id/privacyPolicyFragment"
+        android:name="com.ipn.upiicsa.donatesdesangre.ui.auth.PrivacyPolicyFragment"
+        android:label="Aviso de Privacidad Simplificado" />
 
     <fragment
         android:id="@+id/completeProfileFragment"

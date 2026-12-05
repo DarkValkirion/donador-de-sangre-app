@@ -52,6 +52,24 @@
             <TextView android:id="@+id/tvRuleSpecial" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="• Al menos un carácter especial seguro (!@#$%^&amp;*)" />
         </LinearLayout>
 
+        <CheckBox
+            android:id="@+id/cbPrivacyPolicy"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Acepto haber leido y comprendido el Aviso de Privacidad Integral asi como el uso y trato de mis datos personales" />
+
+        <TextView
+            android:id="@+id/tvViewPrivacyPolicy"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="32dp"
+            android:layout_marginTop="4dp"
+            android:text="Ver Aviso de Privacidad Simplificado"
+            android:textColor="?attr/colorPrimary"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
         <ProgressBar
             android:id="@+id/progressBar"
             android:layout_width="wrap_content"
