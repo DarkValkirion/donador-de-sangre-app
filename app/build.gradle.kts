@@ -46,6 +46,9 @@ dependencies {
     implementation("androidx.navigation:navigation-fragment-ktx:2.7.7")
     implementation("androidx.navigation:navigation-ui-ktx:2.7.7")
 
+    // SwipeRefreshLayout
+    implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0")
+
     // Room (SQLite)
     val roomVersion = "2.6.1"
     implementation("androidx.room:room-runtime:$roomVersion")
