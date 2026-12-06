@@ -14,7 +14,7 @@ data class DonateFilter(
     val bloodType: String = "TODOS",
     val maxDistanceKm: Float? = null,
     val userLat: Double? = null,
-    val userLng: Double? = null
+    val userLng: Double? = null,
 )
 
 class DonateViewModel(application: Application) : AndroidViewModel(application) {
@@ -26,8 +26,26 @@ class DonateViewModel(application: Application) : AndroidViewModel(application) 
 
     private val _visibleLimit = MutableStateFlow(10)
 
+    private val _isRefreshing = MutableStateFlow(false)
+    val isRefreshing: StateFlow<Boolean> = _isRefreshing.asStateFlow()
+
     private val _donationActionState = MutableStateFlow<Result<Unit>?>(null)
     val donationActionState: StateFlow<Result<Unit>?> = _donationActionState
+
+    init {
+        refreshRequests()
+    }
+
+    fun refreshRequests() {
+        viewModelScope.launch {
+            _isRefreshing.value = true
+            try {
+                repo.refreshRemoteData()
+            } finally {
+                _isRefreshing.value = false
+            }
+        }
+    }
 
     private val allEligibleRequests: Flow<List<SolicitudEntity>> = combine(
         repo.getActiveRequestsForDonor(uid),
@@ -49,7 +67,7 @@ class DonateViewModel(application: Application) : AndroidViewModel(application) 
                 sol.folio.lowercase().contains(q) ||
                 sol.hospital.lowercase().contains(q)
 
-            val matchesBlood = f.bloodType == "TODOS" || sol.tipoSangre == f.bloodType
+            val matchesBlood = (f.bloodType == "TODOS" || sol.tipoSangre == f.bloodType)
 
             val matchesDistance = if (f.maxDistanceKm != null && f.userLat != null && f.userLng != null) {
                 if (sol.latitud != null && sol.longitud != null) {
