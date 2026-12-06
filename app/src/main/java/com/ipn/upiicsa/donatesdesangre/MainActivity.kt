@@ -20,11 +20,19 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
         setSupportActionBar(binding.toolbar)
 
+        val repo = (application as DonatesApp).repository
         val navHost = supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment
         val navController = navHost.navController
-        setupActionBarWithNavController(navController)
 
-        val repo = (application as DonatesApp).repository
+        val navGraph = navController.navInflater.inflate(R.navigation.nav_graph)
+        if (repo.getCurrentUid() != null) {
+            navGraph.setStartDestination(R.id.homeFragment)
+        } else {
+            navGraph.setStartDestination(R.id.loginFragment)
+        }
+        navController.setGraph(navGraph, intent?.extras)
+
+        setupActionBarWithNavController(navController)
         lifecycleScope.launch {
             NetworkMonitor(this@MainActivity).networkStatus.collect { isOnline ->
                 if (isOnline && repo.getCurrentUid() != null) {
